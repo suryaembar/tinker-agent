@@ -1,0 +1,875 @@
+{
+  "rows": [
+    {
+      "model": "gpt-6-luna",
+      "task": "hide-sidebar",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1252,
+      "firstTextMs": 1065,
+      "usage": {
+        "input": 559,
+        "output": 54
+      },
+      "cost": 0.00008290000000000001,
+      "spec": {
+        "name": "Hide Recommended Stories",
+        "description": "Hides the recommended stories sidebar on Daily News.",
+        "matches": [
+          "https://news.example.com/*"
+        ],
+        "css": "aside.recommended { display: none !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "dark-theme",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 3099,
+      "firstTextMs": 2487,
+      "usage": {
+        "input": 538,
+        "output": 187
+      },
+      "cost": 0.0001473,
+      "spec": {
+        "name": "Readable Dark Theme",
+        "description": "Applies a high-contrast dark theme with readable text and subdued card surfaces.",
+        "matches": [
+          "https://blog.example.com/*"
+        ],
+        "css": "html{color-scheme:dark!important}body{background:#121417!important;color:#e7e9ed!important}main.content{background:#121417!important;color:#e7e9ed!important}main.content h1,main.content p{color:#e7e9ed!important}main.content .card{background:#20242a!important;color:#e7e9ed!important;border-color:#3a414a!important}main.content a{color:#8fc7ff!important}",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "reading-time",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1933,
+      "firstTextMs": 1446,
+      "usage": {
+        "input": 554,
+        "output": 281
+      },
+      "cost": 0.00019590000000000002,
+      "spec": {
+        "name": "Reading Time Estimate",
+        "description": "Shows an estimated article reading time at 200 words per minute.",
+        "matches": [
+          "https://essays.example.com/*"
+        ],
+        "css": ".reading-time{font-size:.9rem;color:#666;margin:0 0 1rem}",
+        "js": "const article=document.querySelector('main article#essay');if(article){const words=article.textContent.trim().split(/\\s+/).filter(Boolean).length;const minutes=Math.max(1,Math.ceil(words/200));const label=document.createElement('p');label.className='reading-time';label.textContent=`${minutes} min read`;article.parentNode.insertBefore(label,article);}"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "highlight-prices",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1415,
+      "firstTextMs": 922,
+      "usage": {
+        "input": 578,
+        "output": 216
+      },
+      "cost": 0.00016580000000000002,
+      "spec": {
+        "name": "Highlight Expensive Products",
+        "description": "Highlights products priced above $50 with a yellow background.",
+        "matches": [
+          "https://shop.example.com/*"
+        ],
+        "css": "",
+        "js": "document.querySelectorAll('li.product').forEach(product => {\n  const price = product.querySelector('span.price');\n  if (!price) return;\n  const amount = Number((price.textContent.match(/[\\d,.]+/) || [''])[0].replace(/,/g, ''));\n  if (Number.isFinite(amount) && amount > 50) product.style.setProperty('background-color', 'yellow', 'important');\n});"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "back-to-top",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1481,
+      "firstTextMs": 625,
+      "usage": {
+        "input": 547,
+        "output": 274
+      },
+      "cost": 0.0001917,
+      "spec": {
+        "name": "Back to Top Button",
+        "description": "Adds a floating button in the bottom-right corner that smoothly scrolls to the top of the page.",
+        "matches": [
+          "https://docs.example.com/*"
+        ],
+        "css": "#back-to-top-button{position:fixed;right:24px;bottom:24px;z-index:2147483647;padding:10px 16px;border:0;border-radius:6px;background:#222;color:#fff;font:inherit;cursor:pointer;box-shadow:0 2px 8px #0004}#back-to-top-button:hover{background:#444}#back-to-top-button:focus-visible{outline:3px solid #4d90fe;outline-offset:2px}",
+        "js": "const topButton=document.createElement('button');topButton.id='back-to-top-button';topButton.type='button';topButton.textContent='Top';topButton.setAttribute('aria-label','Scroll to top');topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));document.body.appendChild(topButton);"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "external-links",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1825,
+      "firstTextMs": 1118,
+      "usage": {
+        "input": 572,
+        "output": 330
+      },
+      "cost": 0.00022219999999999998,
+      "spec": {
+        "name": "External Links in New Tabs",
+        "description": "Opens links to other websites in a new tab while leaving same-site links unchanged.",
+        "matches": [
+          "https://wiki.example.com/*"
+        ],
+        "css": "",
+        "js": "(()=>{const setExternalTarget=a=>{try{const u=new URL(a.href,location.href);if((u.protocol==='http:'||u.protocol==='https:')&&u.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}}catch{}};document.querySelectorAll('a[href]').forEach(setExternalTarget);new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.matches?.('a[href]'))setExternalTarget(n);n.querySelectorAll?.('a[href]').forEach(setExternalTarget)}}))).observe(document.documentElement,{childList:true,subtree:true})})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "copy-code",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1644,
+      "firstTextMs": 384,
+      "usage": {
+        "input": 554,
+        "output": 355
+      },
+      "cost": 0.0002329,
+      "spec": {
+        "name": "Code Block Copy Buttons",
+        "description": "Adds a button to each code block that copies its code to the clipboard.",
+        "matches": [
+          "https://dev.example.com/tutorial"
+        ],
+        "css": "pre { position: relative; }\npre .copy-code-button { position: absolute; top: 8px; right: 8px; padding: 5px 9px; border: 1px solid #aaa; border-radius: 4px; background: #fff; color: #222; cursor: pointer; font: 12px sans-serif; }\npre .copy-code-button:hover { background: #f0f0f0; }",
+        "js": "document.querySelectorAll('pre').forEach(pre => {\n  if (pre.querySelector('.copy-code-button')) return;\n  const button = document.createElement('button');\n  button.type = 'button';\n  button.className = 'copy-code-button';\n  button.textContent = 'Copy';\n  button.setAttribute('aria-label', 'Copy code');\n  button.addEventListener('click', async () => {\n    const code = pre.querySelector('code')?.innerText ?? pre.innerText;\n    try {\n      await navigator.clipboard.writeText(code);\n      button.textContent = 'Copied!';\n      setTimeout(() => { button.textContent = 'Copy'; }, 1500);\n    } catch {\n      button.textContent = 'Copy failed';\n      setTimeout(() => { button.textContent = 'Copy'; }, 1500);\n    }\n  });\n  pre.appendChild(button);\n});"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "sort-table",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1931,
+      "firstTextMs": 733,
+      "usage": {
+        "input": 599,
+        "output": 408
+      },
+      "cost": 0.00026389999999999996,
+      "spec": {
+        "name": "Sortable City Table",
+        "description": "Click a table heading to sort its rows, with numeric values sorted as numbers.",
+        "matches": [
+          "https://data.example.com/cities"
+        ],
+        "css": "#cities thead th { cursor: pointer !important; }",
+        "js": "const table = document.querySelector('#cities');\nif (table) {\n  const headers = table.querySelectorAll('thead th');\n  headers.forEach((header, column) => {\n    let ascending = true;\n    header.addEventListener('click', () => {\n      const body = table.tBodies[0];\n      if (!body) return;\n      const rows = Array.from(body.rows);\n      rows.sort((a, b) => {\n        const left = a.cells[column]?.textContent.trim() ?? '';\n        const right = b.cells[column]?.textContent.trim() ?? '';\n        const leftNum = Number(left.replace(/,/g, ''));\n        const rightNum = Number(right.replace(/,/g, ''));\n        const bothNumeric = left !== '' && right !== '' && Number.isFinite(leftNum) && Number.isFinite(rightNum);\n        const result = bothNumeric ? leftNum - rightNum : left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' });\n        return ascending ? result : -result;\n      });\n      rows.forEach(row => body.appendChild(row));\n      ascending = !ascending;\n    });\n  });\n}"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "focus-key",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1017,
+      "firstTextMs": 369,
+      "usage": {
+        "input": 580,
+        "output": 157
+      },
+      "cost": 0.0001365,
+      "spec": {
+        "name": "Reader Focus Toggle",
+        "description": "Press F to hide or restore the header, navigation, and footer unless you are typing in a text field.",
+        "matches": [
+          "https://read.example.com/*"
+        ],
+        "css": "",
+        "js": "(()=>{let hidden=false;document.addEventListener('keydown',e=>{if(e.key.toLowerCase()!=='f'||e.ctrlKey||e.altKey||e.metaKey)return;const el=e.target;if(el&&(el.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)))return;hidden=!hidden;for(const selector of ['#site-header','nav.menu','footer'])document.querySelectorAll(selector).forEach(node=>node.hidden=hidden)})})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "hide-spoilers",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2020,
+      "firstTextMs": 1053,
+      "usage": {
+        "input": 567,
+        "output": 391
+      },
+      "cost": 0.0002522,
+      "spec": {
+        "name": "Spoiler Hider",
+        "description": "Hides feed posts containing the word “spoiler,” including posts added later.",
+        "matches": [
+          "https://forum.example.com/*"
+        ],
+        "css": "",
+        "js": "(() => {\n  const hideSpoilers = (root) => {\n    if (root.nodeType === Node.ELEMENT_NODE && root.matches('.post') && /\\bspoiler\\b/i.test(root.textContent)) {\n      root.style.setProperty('display', 'none', 'important');\n    }\n    if (root.querySelectorAll) {\n      root.querySelectorAll('.post').forEach((post) => {\n        if (/\\bspoiler\\b/i.test(post.textContent)) post.style.setProperty('display', 'none', 'important');\n      });\n    }\n  };\n  hideSpoilers(document);\n  new MutationObserver((mutations) => {\n    mutations.forEach((mutation) => {\n      if (mutation.type === 'characterData') hideSpoilers(mutation.target.parentElement);\n      mutation.addedNodes.forEach(hideSpoilers);\n    });\n  }).observe(document.body, { childList: true, characterData: true, subtree: true });\n})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "cookie-deep",
+      "run": 1,
+      "mode": "one-shot",
+      "success": false,
+      "why": "the page did not behave as asked",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 718,
+      "firstTextMs": 397,
+      "usage": {
+        "input": 2675,
+        "output": 85
+      },
+      "cost": 0.00031,
+      "spec": {
+        "name": "Hide Cookie Notice",
+        "description": "Hides the cookie notice on travel.example.com.",
+        "matches": [
+          "https://travel.example.com/*"
+        ],
+        "css": "[id*=\"cookie\" i], [class*=\"cookie\" i], [id*=\"consent\" i], [class*=\"consent\" i] { display: none !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "late-popup",
+      "run": 1,
+      "mode": "one-shot",
+      "success": false,
+      "why": "the page did not behave as asked",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 2533,
+      "firstTextMs": 1666,
+      "usage": {
+        "input": 572,
+        "output": 454
+      },
+      "cost": 0.00028419999999999997,
+      "spec": {
+        "name": "Newsletter Popup Blocker",
+        "description": "Removes newsletter popups that appear after page load and restores page scrolling.",
+        "matches": [
+          "https://recipes.example.com/*"
+        ],
+        "css": "",
+        "js": "(()=>{const re=/newsletter|subscribe|sign\\s*up|email\\s*updates/i;function clean(){let found=false;for(const el of document.querySelectorAll('[role=\"dialog\"],dialog,[class*=\"modal\" i],[id*=\"modal\" i],[class*=\"popup\" i],[id*=\"popup\" i],[class*=\"newsletter\" i],[id*=\"newsletter\" i]')){if(!re.test(el.innerText||''))continue;el.remove();found=true}if(found){for(const el of [document.documentElement,document.body])if(el){el.style.setProperty('overflow','auto','important');el.style.removeProperty('position');el.style.removeProperty('touch-action')}}}clean();new MutationObserver(clean).observe(document.documentElement,{childList:true,subtree:true});})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "promoted-posts",
+      "run": 1,
+      "mode": "one-shot",
+      "success": true,
+      "why": "",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1818,
+      "firstTextMs": 1122,
+      "usage": {
+        "input": 637,
+        "output": 322
+      },
+      "cost": 0.0002247,
+      "spec": {
+        "name": "Hide Promoted Posts",
+        "description": "Hides feed posts labeled promoted or sponsored.",
+        "matches": [
+          "https://social.example.com/*"
+        ],
+        "css": "main div.f_2k.is-hidden-promoted{display:none!important}",
+        "js": "(()=>{const selector='main div.f_2k';const hide=el=>{if(/\\b(promoted|sponsored)\\b/i.test(el.innerText||''))el.classList.add('is-hidden-promoted')};document.querySelectorAll(selector).forEach(hide);new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.(selector))hide(node);node.querySelectorAll?.(selector).forEach(hide)}))).observe(document.querySelector('main')||document.body,{childList:true,subtree:true})})();"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "cheap-products",
+      "run": 1,
+      "mode": "one-shot",
+      "success": false,
+      "why": "the page did not behave as asked",
+      "jsonFirst": true,
+      "validFirst": true,
+      "validFinal": true,
+      "jsonFinal": true,
+      "attempts": 1,
+      "firstErrors": [],
+      "latencyMs": 1612,
+      "firstTextMs": 1207,
+      "usage": {
+        "input": 579,
+        "output": 290
+      },
+      "cost": 0.0002029,
+      "spec": {
+        "name": "Under-$20 Product Borders",
+        "description": "Adds a thick green border to products priced below $20.",
+        "matches": [
+          "https://store.example.com/*"
+        ],
+        "css": "",
+        "js": "document.querySelectorAll('li.tile').forEach(product => {\n  const amount = product.querySelector('span.amt');\n  if (!amount) return;\n  const match = amount.textContent.replace(/,/g, '').match(/\\d+(?:\\.\\d{1,2})?/);\n  if (match && Number(match[0]) < 20) {\n    product.style.setProperty('border', '4px solid green', 'important');\n  }\n});"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "hide-sidebar",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 4,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 6872,
+      "usage": {
+        "input": 6179,
+        "output": 309
+      },
+      "cost": 0.0007724000000000001,
+      "spec": {
+        "name": "Hide Recommended Stories",
+        "description": "Hides the recommended stories sidebar on Daily News.",
+        "matches": [
+          "https://news.example.com/*"
+        ],
+        "css": "aside.recommended { display: none !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "dark-theme",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 4,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 9116,
+      "usage": {
+        "input": 7475,
+        "output": 601
+      },
+      "cost": 0.001048,
+      "spec": {
+        "name": "Readable Blog Dark Theme",
+        "description": "Applies a high-contrast dark theme to the blog page and article card.",
+        "matches": [
+          "https://blog.example.com/*"
+        ],
+        "css": "html, body { background: #12161c !important; color: #e6edf3 !important; } body { min-height: 100vh; } .content { color: #e6edf3 !important; } .content h1 { color: #f3f6f9 !important; } .card { background: #1d2631 !important; color: #dbe5ef !important; border: 1px solid #354352 !important; border-radius: 8px; padding: 1rem; } .card p { color: #dbe5ef !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "reading-time",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 6,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 7783,
+      "usage": {
+        "input": 7409,
+        "output": 603
+      },
+      "cost": 0.0010424000000000002,
+      "spec": {
+        "name": "Article Reading Time",
+        "description": "Shows the estimated article reading time at 200 words per minute above the article.",
+        "matches": [
+          "https://essays.example.com/*"
+        ],
+        "css": "",
+        "js": "const article = document.querySelector('#essay'); if (article && !document.querySelector('[data-reading-time]')) { const words = (article.innerText || '').trim().split(/\\s+/).filter(Boolean).length; const label = document.createElement('p'); label.textContent = `${Math.ceil(words / 200)} min read`; label.setAttribute('data-reading-time', 'true'); label.style.cssText = 'margin: 0 0 0.75em; font-size: 0.9em; color: #555;'; article.parentNode.insertBefore(label, article); }"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "highlight-prices",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 4,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 6428,
+      "usage": {
+        "input": 7417,
+        "output": 377
+      },
+      "cost": 0.0009302000000000001,
+      "spec": {
+        "name": "Highlight Products Over $50",
+        "description": "Gives products priced above $50 a yellow background on the shop listing.",
+        "matches": [
+          "https://shop.example.com/*"
+        ],
+        "css": "",
+        "js": "document.querySelectorAll('li.product').forEach(product => { const price = product.querySelector('span.price'); if (!price) return; const amount = Number(price.textContent.replace(/[^\\d.]/g, '')); if (amount > 50) product.style.setProperty('background-color', 'yellow', 'important'); });"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "back-to-top",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 4,
+      "toolCalls": 3,
+      "tools": [
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 6661,
+      "usage": {
+        "input": 5397,
+        "output": 557
+      },
+      "cost": 0.0008182,
+      "spec": {
+        "name": "Floating Top Button",
+        "description": "Adds a floating button in the bottom-right corner that smoothly scrolls to the top of the page.",
+        "matches": [
+          "https://docs.example.com/*"
+        ],
+        "css": "",
+        "js": "const b=document.createElement('button'); b.type='button'; b.textContent='Top'; b.setAttribute('aria-label','Scroll to top'); b.style.cssText='position:fixed;right:24px;bottom:24px;z-index:99999;padding:10px 16px;border:0;border-radius:6px;background:#2457d6;color:#fff;font:600 14px sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer'; b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'})); document.body.appendChild(b);"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "external-links",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 4,
+      "toolCalls": 3,
+      "tools": [
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 6708,
+      "usage": {
+        "input": 5685,
+        "output": 507
+      },
+      "cost": 0.000822,
+      "spec": {
+        "name": "External Links in New Tabs",
+        "description": "Opens links to other hostnames in a new tab while leaving same-host links unchanged.",
+        "matches": [
+          "https://wiki.example.com/*"
+        ],
+        "css": "",
+        "js": "for (const a of document.querySelectorAll('a[href]')) { try { const u = new URL(a.href, location.href); if (u.hostname !== location.hostname) { a.target = '_blank'; a.rel = [...new Set((a.rel || '').split(/\\s+/).filter(Boolean).concat('noopener'))].join(' '); } } catch {} }"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "copy-code",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 4,
+      "toolCalls": 3,
+      "tools": [
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 8563,
+      "usage": {
+        "input": 6228,
+        "output": 963
+      },
+      "cost": 0.0011043000000000001,
+      "spec": {
+        "name": "Code Block Copy Buttons",
+        "description": "Adds a Copy button to each code block and copies its code to the clipboard.",
+        "matches": [
+          "https://dev.example.com/*"
+        ],
+        "css": "pre { position: relative; }\n.code-copy-button { position: absolute; top: 6px; right: 6px; z-index: 1; padding: 4px 8px; border: 1px solid #888; border-radius: 4px; background: #fff; color: #222; font: 12px/1.3 sans-serif; cursor: pointer; }\n.code-copy-button:hover { background: #eee; }",
+        "js": "document.querySelectorAll('pre').forEach((block) => {\n  if (block.querySelector('.code-copy-button')) return;\n  const button = document.createElement('button');\n  button.type = 'button';\n  button.className = 'code-copy-button';\n  button.textContent = 'Copy';\n  button.setAttribute('aria-label', 'Copy code');\n  button.addEventListener('click', async () => {\n    const code = block.querySelector('code') || block;\n    try {\n      await navigator.clipboard.writeText(code.innerText);\n      button.textContent = 'Copied!';\n      setTimeout(() => { button.textContent = 'Copy'; }, 1500);\n    } catch (error) {\n      button.textContent = 'Copy failed';\n      setTimeout(() => { button.textContent = 'Copy'; }, 1500);\n    }\n  });\n  block.appendChild(button);\n});"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "sort-table",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 4,
+      "toolCalls": 3,
+      "tools": [
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 7307,
+      "usage": {
+        "input": 5840,
+        "output": 796
+      },
+      "cost": 0.000982,
+      "spec": {
+        "name": "City Table Sort",
+        "description": "Sort the Cities table in ascending order by clicking a column heading, using numeric sorting when values are numbers.",
+        "matches": [
+          "https://data.example.com/*"
+        ],
+        "css": "#cities thead th { cursor: pointer; }",
+        "js": "const table = document.querySelector('#cities');\nif (table) table.querySelectorAll('thead th').forEach((th, column) => {\n  th.addEventListener('click', () => {\n    const tbody = table.tBodies[0];\n    const rows = [...tbody.rows];\n    const values = rows.map(row => row.cells[column]?.textContent.trim() ?? '');\n    const numeric = values.length > 0 && values.every(value => value !== '' && Number.isFinite(Number(value)));\n    rows.sort((a, b) => {\n      const left = a.cells[column]?.textContent.trim() ?? '';\n      const right = b.cells[column]?.textContent.trim() ?? '';\n      return numeric ? Number(left) - Number(right) : left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' });\n    });\n    rows.forEach(row => tbody.appendChild(row));\n  });\n});"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "focus-key",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 5,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 11347,
+      "usage": {
+        "input": 8590,
+        "output": 1127
+      },
+      "cost": 0.0014225,
+      "spec": {
+        "name": "F Toggle Page Chrome",
+        "description": "Press F to toggle the page header, navigation, and footer, except while typing in an editable field.",
+        "matches": [
+          "https://read.example.com/*"
+        ],
+        "css": "body.chrome-hide-page-chrome #site-header, body.chrome-hide-page-chrome nav.menu, body.chrome-hide-page-chrome footer { display: none !important; }",
+        "js": "document.addEventListener('keydown', function(event) {\n  if (event.key.toLowerCase() !== 'f' || event.ctrlKey || event.altKey || event.metaKey) return;\n  const target = event.target;\n  if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName) || target.getAttribute('role') === 'textbox')) return;\n  document.body.classList.toggle('chrome-hide-page-chrome');\n});"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "hide-spoilers",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 4,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 8174,
+      "usage": {
+        "input": 7413,
+        "output": 808
+      },
+      "cost": 0.0011453000000000001,
+      "spec": {
+        "name": "Hide Spoiler Posts",
+        "description": "Hides forum posts containing the word “spoiler,” including posts added later while scrolling.",
+        "matches": [
+          "https://forum.example.com/*"
+        ],
+        "css": "",
+        "js": "(() => {\n  const selector = '.post';\n  const hideMatches = root => {\n    const posts = [];\n    if (root.nodeType === 1 && root.matches(selector)) posts.push(root);\n    if (root.querySelectorAll) posts.push(...root.querySelectorAll(selector));\n    for (const post of posts) {\n      if (/\\bspoiler\\b/i.test(post.textContent || '')) post.style.setProperty('display', 'none', 'important');\n    }\n  };\n  hideMatches(document);\n  const observer = new MutationObserver(records => {\n    for (const record of records) for (const node of record.addedNodes) hideMatches(node);\n  });\n  observer.observe(document.body, { childList: true, subtree: true });\n})()"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "cookie-deep",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 4,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 6693,
+      "usage": {
+        "input": 6232,
+        "output": 296
+      },
+      "cost": 0.0007712000000000001,
+      "spec": {
+        "name": "Hide Cookie Notice",
+        "description": "Hides the cookie notice banner on the travel guide site.",
+        "matches": [
+          "https://travel.example.com/*"
+        ],
+        "css": "body > div.cx-81f.pin-b { display: none !important; }",
+        "js": ""
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "late-popup",
+      "run": 1,
+      "mode": "agent",
+      "success": false,
+      "why": "the page did not behave as asked",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 7,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "find_elements",
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 7732,
+      "usage": {
+        "input": 8963,
+        "output": 533
+      },
+      "cost": 0.0011628,
+      "spec": {
+        "name": "Recipe Newsletter Popup Blocker",
+        "description": "Hides the newsletter popup and restores page scrolling on recipe pages.",
+        "matches": [
+          "https://recipes.example.com/*"
+        ],
+        "css": ".q7-shade { display: none !important; }",
+        "js": "document.body.style.overflow = 'auto'; document.documentElement.style.overflow = 'auto';"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "promoted-posts",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 4,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 7423,
+      "usage": {
+        "input": 7141,
+        "output": 464
+      },
+      "cost": 0.0009461000000000001,
+      "spec": {
+        "name": "Hide Promoted Posts",
+        "description": "Hides feed posts marked with a Promoted label.",
+        "matches": [
+          "https://social.example.com/*"
+        ],
+        "css": "",
+        "js": "document.querySelectorAll('.f_2k').forEach(post => { if (post.querySelector('.f_1z')?.textContent.trim() === 'Promoted') post.style.setProperty('display', 'none', 'important'); });"
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "task": "cheap-products",
+      "run": 1,
+      "mode": "agent",
+      "success": true,
+      "why": "",
+      "status": "saved",
+      "turns": 5,
+      "toolCalls": 5,
+      "tools": [
+        "find_elements",
+        "find_elements",
+        "find_elements",
+        "test_script",
+        "save_extension"
+      ],
+      "latencyMs": 6855,
+      "usage": {
+        "input": 7288,
+        "output": 446
+      },
+      "cost": 0.0009518,
+      "spec": {
+        "name": "Green Border for Under-$20 Products",
+        "description": "Adds a thick green border to product tiles priced below $20.",
+        "matches": [
+          "https://store.example.com/*"
+        ],
+        "css": "",
+        "js": "document.querySelectorAll('li.tile').forEach(tile=>{const price=tile.querySelector('.amt[data-cents]'); if(price && Number(price.dataset.cents)<2000){tile.style.setProperty('border','5px solid green','important');}});"
+      }
+    }
+  ]
+}
