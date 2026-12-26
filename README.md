@@ -2,6 +2,8 @@
 
 A Chrome extension that builds extensions, as an agent. Describe a change to the page you're on. Tinker looks at the real page, tests its code there, fixes what went wrong, and saves the result once you approve.
 
+[Watch the demo](https://youtu.be/8SXBbzWGXxw) (2 minutes)
+
 ## Set up
 
 1. Open `chrome://extensions` (Chrome 135 or newer), turn on **Developer mode**, choose **Load unpacked** and pick the `extension` folder.
